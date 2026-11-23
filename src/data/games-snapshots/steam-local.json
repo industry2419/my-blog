@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "provider": "steam-local",
-  "fetchedAt": "2026-11-12T16:32:29.865Z",
+  "fetchedAt": "2026-11-23T10:01:32.954Z",
   "games": [
     {
       "appId": 2358720,
@@ -11,6 +11,22 @@
       "achievements": {
         "done": 81,
         "total": 81
+      },
+      "tags": [
+        "Action",
+        "Adventure",
+        "RPG"
+      ]
+    },
+    {
+      "appId": 4115450,
+      "name": "Phantom Blade Zero",
+      "minutes": 2304,
+      "recentMinutes": 2304,
+      "cover": "/games-art/steam/4115450.webp",
+      "achievements": {
+        "done": 56,
+        "total": 66
       },
       "tags": [
         "Action",
@@ -150,7 +166,6 @@
       "appId": 3248770,
       "name": "魔女的童话 Demo",
       "minutes": 25,
-      "recentMinutes": 25,
       "cover": "/games-art/steam/3248770.webp",
       "tags": [
         "Adventure",

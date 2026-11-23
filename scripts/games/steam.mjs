@@ -9,6 +9,7 @@ import {
 import { setGlobalProxyFromEnv } from "node:http";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { gunzipSync } from "node:zlib";
 import sharp from "sharp";
 import {
 	gamesConfig,
@@ -186,6 +187,73 @@ async function fetchAchievements({ apiKey, steamId, appId, timeoutMs }) {
 	return { done, total };
 }
 
+/** 读取 Steam 客户端的缓存消息（gzip 压缩的 JSON，少数版本为明文）。 */
+function readCachedMessage(file) {
+	try {
+		const raw = readFileSync(file);
+		const json = raw[0] === 0x1f && raw[1] === 0x8b ? gunzipSync(raw) : raw;
+		return JSON.parse(json.toString("utf8"));
+	} catch {
+		return null;
+	}
+}
+
+/**
+ * 从本机 Steam 客户端查询缓存读取成就完成度。
+ *
+ * Web API 对家庭共享（403）或未开放统计的 App（400/403）不会返回数据，
+ * 但客户端只要查看过该游戏成就，就会在
+ * `userdata/<账号ID>/querycache/achievements/` 下缓存成就定义与个人进度。
+ * 该缓存仅在执行同步的机器上存在，CI 环境自然跳过。
+ */
+function readLocalAchievements(steamId, appId) {
+	const accountId = toSteamAccountId(steamId);
+	const steamRoot = resolveSteamRoot();
+	if (!accountId || !steamRoot) return null;
+
+	const dir = join(
+		steamRoot,
+		"userdata",
+		accountId,
+		"querycache",
+		"achievements",
+	);
+	if (!existsSync(dir)) return null;
+
+	let files;
+	try {
+		files = readdirSync(dir);
+	} catch {
+		return null;
+	}
+
+	const schemaFile = files.find((file) =>
+		file.startsWith(`achievements_${appId}_schema-`),
+	);
+	const userFile = files.find((file) =>
+		file.startsWith(`achievements_${appId}_user_achievements_${steamId}-`),
+	);
+	if (!schemaFile || !userFile) return null;
+
+	const schema = readCachedMessage(join(dir, schemaFile));
+	const user = readCachedMessage(join(dir, userFile));
+	const schemaAchievements = (schema?.data?.groups ?? []).flatMap(
+		(group) => group?.achievements ?? [],
+	);
+	const total = schemaAchievements.filter(
+		(achievement) => achievement && achievement.archived !== true,
+	).length;
+	if (total === 0) return null;
+
+	const unlocked = user?.data?.achievements ?? {};
+	const done = schemaAchievements.filter(
+		(achievement) =>
+			unlocked[String(achievement?.internal_key)]?.unlocked === true,
+	).length;
+
+	return { done, total };
+}
+
 async function downloadCover(appId, { timeoutMs }) {
 	let lastError;
 
@@ -252,21 +320,23 @@ function resolveSteamRoot(localConfigPath) {
 /**
  * 解析本机 `localconfig.vdf` 路径；SteamID64 与 32 位账号 ID 直接换算。
  */
+function toSteamAccountId(steamId) {
+	try {
+		const numericId = BigInt(steamId);
+		if (numericId <= STEAM_ID_BASE) return null;
+		return (numericId - STEAM_ID_BASE).toString();
+	} catch {
+		return null;
+	}
+}
+
 function resolveLocalConfigPath(steamId) {
 	const configured = process.env.STEAM_LOCALCONFIG?.trim();
 	if (configured) return resolve(configured);
 
 	const steamRoot = resolveSteamRoot();
-	if (!steamRoot) return null;
-
-	let accountId;
-	try {
-		const numericId = BigInt(steamId);
-		if (numericId <= STEAM_ID_BASE) return null;
-		accountId = (numericId - STEAM_ID_BASE).toString();
-	} catch {
-		return null;
-	}
+	const accountId = toSteamAccountId(steamId);
+	if (!steamRoot || !accountId) return null;
 
 	return join(steamRoot, "userdata", accountId, "config", "localconfig.vdf");
 }
@@ -481,26 +551,39 @@ async function attachAchievements(
 	const targets = entries.slice(0, limit);
 
 	for (const [index, entry] of targets.entries()) {
-		if (entry.hasStats === false) continue;
+		let achievements = null;
+		let fromCache = false;
 
-		try {
-			const achievements = await fetchAchievements({
-				apiKey,
-				steamId,
-				appId: entry.appId,
-				timeoutMs,
-			});
-			if (achievements) {
-				entry.achievements = achievements;
-				console.log(
-					`[games:steam] ✓ ${entry.name} 成就 ${achievements.done}/${achievements.total}`,
-				);
+		if (entry.hasStats !== false) {
+			try {
+				achievements = await fetchAchievements({
+					apiKey,
+					steamId,
+					appId: entry.appId,
+					timeoutMs,
+				});
+			} catch (error) {
+				if (!quiet) {
+					const message =
+						error instanceof Error ? error.message : String(error);
+					console.warn(
+						`[games:steam] ✗ ${entry.name} 成就接口失败：${message}`,
+					);
+				}
 			}
-		} catch (error) {
-			if (!quiet) {
-				const message = error instanceof Error ? error.message : String(error);
-				console.warn(`[games:steam] ✗ ${entry.name} 成就同步失败：${message}`);
-			}
+		}
+
+		// 接口不返回（403/400）时回退到本机客户端缓存。
+		if (!achievements) {
+			achievements = readLocalAchievements(steamId, entry.appId);
+			fromCache = Boolean(achievements);
+		}
+
+		if (achievements) {
+			entry.achievements = achievements;
+			console.log(
+				`[games:steam] ✓ ${entry.name} 成就 ${achievements.done}/${achievements.total}${fromCache ? "（本地缓存）" : ""}`,
+			);
 		}
 
 		if (delayMs > 0 && index < targets.length - 1) {

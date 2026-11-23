@@ -1,12 +1,13 @@
 {
   "schemaVersion": 1,
   "provider": "steam",
-  "fetchedAt": "2026-11-12T16:31:59.973Z",
+  "fetchedAt": "2026-11-23T10:00:20.768Z",
   "games": [
     {
       "appId": 730,
       "name": "Counter-Strike 2",
-      "minutes": 21383,
+      "minutes": 21413,
+      "recentMinutes": 30,
       "cover": "/games-art/steam/730.webp",
       "achievements": {
         "done": 1,
@@ -50,8 +51,11 @@
       "appId": 431960,
       "name": "Wallpaper Engine",
       "minutes": 1421,
-      "recentMinutes": 141,
       "cover": "/games-art/steam/431960.webp",
+      "achievements": {
+        "done": 2,
+        "total": 17
+      },
       "tags": [
         "Casual",
         "Indie",
@@ -102,7 +106,6 @@
       "appId": 2001120,
       "name": "Split Fiction",
       "minutes": 731,
-      "recentMinutes": 142,
       "cover": "/games-art/steam/2001120.webp",
       "achievements": {
         "done": 5,
@@ -167,6 +170,22 @@
       "tags": [
         "Simulation",
         "Strategy"
+      ]
+    },
+    {
+      "appId": 206440,
+      "name": "To the Moon",
+      "minutes": 208,
+      "recentMinutes": 204,
+      "cover": "/games-art/steam/206440.webp",
+      "achievements": {
+        "done": 1,
+        "total": 1
+      },
+      "tags": [
+        "Adventure",
+        "Indie",
+        "RPG"
       ]
     },
     {
@@ -359,21 +378,6 @@
       "tags": [
         "Strategy",
         "Turn-Based"
-      ]
-    },
-    {
-      "appId": 206440,
-      "name": "To the Moon",
-      "minutes": 3,
-      "cover": "/games-art/steam/206440.webp",
-      "achievements": {
-        "done": 0,
-        "total": 1
-      },
-      "tags": [
-        "Adventure",
-        "Indie",
-        "RPG"
       ]
     },
     {
