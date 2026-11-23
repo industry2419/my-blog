@@ -164,6 +164,11 @@ export interface GameItem {
 	description: string;
 	/** 商店页、官网或评测链接。 */
 	link?: string;
+	/**
+	 * 为此游戏写的文章：填文章 slug（如 `"genshin-review"`）或站内路径（如 `/posts/xxx/`）。
+	 * 有值时卡片左下角出现「阅读相关文章」入口；留空则整块不渲染。
+	 */
+	post?: string;
 	/** 特别推荐标记（渲染 Featured 徽章）。 */
 	featured?: boolean;
 	/** 手填资历数据（快照缺失或未启用同步时的兜底）。 */

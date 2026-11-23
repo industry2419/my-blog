@@ -34,6 +34,15 @@ const ratingLabel = $derived(
 		: `${i18n(I18nKey.gamesRating)} ${game.rating.toFixed(1)}`,
 );
 
+// 关联文章入口：slug 补成 /posts/<slug>/，已带前导斜杠的站内路径原样使用
+const postHref = $derived(
+	!game.post
+		? ""
+		: game.post.startsWith("/")
+			? game.post
+			: `/posts/${game.post.replace(/^\/+|\/+$/g, "")}/`,
+);
+
 type CredentialChip = {
 	kind: string;
 	icon: string;
@@ -184,6 +193,12 @@ const credentialChips = $derived.by(() => {
 		{/if}
 
 		<div class="game-card__footer">
+			{#if game.post}
+				<a class="game-card__post" href={postHref}>
+					<Icon icon="material-symbols:article-outline-rounded" aria-hidden="true" />
+					{i18n(I18nKey.gamesPost)}
+				</a>
+			{/if}
 			{#if game.link}
 				<a
 					class="game-card__link"
@@ -504,6 +519,38 @@ const credentialChips = $derived.by(() => {
 		gap: 0.5rem
 		margin-top: auto
 		padding-top: 0.25rem
+
+	/* 关联文章入口：次级动作，靠 margin-right: auto 固定在左下角 */
+	&__post
+		display: inline-flex
+		align-items: center
+		gap: 0.3125rem
+		margin-right: auto
+		padding: 0.3125rem 0.75rem
+		min-height: 2.25rem
+		border-radius: var(--shape-corner-m)
+		background: var(--surface-container-high)
+		color: var(--on-surface)
+		font: var(--m3e-type-label-medium)
+		font-weight: 600
+		text-decoration: none
+		border: 1px solid var(--outline-variant)
+		transition:
+			background-color var(--m3e-duration-short) var(--m3e-easing-standard),
+			border-color var(--m3e-duration-short) var(--m3e-easing-standard),
+			box-shadow var(--m3e-duration-short) var(--m3e-easing-standard),
+			transform var(--m3e-duration-short) var(--m3e-easing-standard)
+
+		&:hover
+			background: var(--surface-container-highest)
+			border-color: var(--outline)
+			box-shadow: var(--m3e-elevation-1)
+			transform: translateY(-1px)
+
+		> :global(svg)
+			width: 1rem
+			height: 1rem
+			color: var(--primary)
 
 	&__link
 		display: inline-flex

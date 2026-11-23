@@ -144,6 +144,7 @@ export const ko: Translation = {
 	[Key.gamesStatusWishlist]: "위시리스트",
 	[Key.gamesStatusQuit]: "접음",
 	[Key.gamesViewDetails]: "스토어 페이지",
+	[Key.gamesPost]: "관련 글 읽기",
 	[Key.gamesFeatured]: "추천",
 	[Key.gamesHours]: "시간",
 	[Key.gamesMinutes]: "분",

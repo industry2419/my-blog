@@ -134,6 +134,7 @@ export const zh_CN: Translation = {
 	[Key.gamesStatusWishlist]: "愿望清单",
 	[Key.gamesStatusQuit]: "退坑弃游",
 	[Key.gamesViewDetails]: "商店页面",
+	[Key.gamesPost]: "阅读相关文章",
 	[Key.gamesFeatured]: "特别推荐",
 	[Key.gamesHours]: "小时",
 	[Key.gamesMinutes]: "分钟",

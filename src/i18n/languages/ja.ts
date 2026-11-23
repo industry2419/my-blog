@@ -143,6 +143,7 @@ export const ja: Translation = {
 	[Key.gamesStatusWishlist]: "ウィッシュリスト",
 	[Key.gamesStatusQuit]: "引退",
 	[Key.gamesViewDetails]: "ストアページ",
+	[Key.gamesPost]: "関連記事を読む",
 	[Key.gamesFeatured]: "おすすめ",
 	[Key.gamesHours]: "時間",
 	[Key.gamesMinutes]: "分",

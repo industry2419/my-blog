@@ -136,6 +136,7 @@ export const th: Translation = {
 	[Key.gamesStatusWishlist]: "รายการประสงค์",
 	[Key.gamesStatusQuit]: "เลิกเล่น",
 	[Key.gamesViewDetails]: "หน้าร้านค้า",
+	[Key.gamesPost]: "อ่านบทความที่เกี่ยวข้อง",
 	[Key.gamesFeatured]: "แนะนำ",
 	[Key.gamesHours]: "ชม.",
 	[Key.gamesMinutes]: "นาที",

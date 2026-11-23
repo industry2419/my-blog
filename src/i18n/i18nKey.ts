@@ -139,6 +139,7 @@ const I18nKey = {
 	gamesStatusWishlist: "gamesStatusWishlist",
 	gamesStatusQuit: "gamesStatusQuit",
 	gamesViewDetails: "gamesViewDetails",
+	gamesPost: "gamesPost",
 	gamesFeatured: "gamesFeatured",
 	gamesHours: "gamesHours",
 	gamesMinutes: "gamesMinutes",

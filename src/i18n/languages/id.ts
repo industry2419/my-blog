@@ -148,6 +148,7 @@ export const id: Translation = {
 	[Key.gamesStatusWishlist]: "Daftar keinginan",
 	[Key.gamesStatusQuit]: "Ditinggalkan",
 	[Key.gamesViewDetails]: "Halaman toko",
+	[Key.gamesPost]: "Baca artikel terkait",
 	[Key.gamesFeatured]: "Unggulan",
 	[Key.gamesHours]: "jam",
 	[Key.gamesMinutes]: "menit",

@@ -134,6 +134,7 @@ export const zh_TW: Translation = {
 	[Key.gamesStatusWishlist]: "願望清單",
 	[Key.gamesStatusQuit]: "退坑棄遊",
 	[Key.gamesViewDetails]: "商店頁面",
+	[Key.gamesPost]: "閱讀相關文章",
 	[Key.gamesFeatured]: "特別推薦",
 	[Key.gamesHours]: "小時",
 	[Key.gamesMinutes]: "分鐘",

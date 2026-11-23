@@ -146,6 +146,7 @@ export const en: Translation = {
 	[Key.gamesStatusWishlist]: "Wishlist",
 	[Key.gamesStatusQuit]: "Dropped",
 	[Key.gamesViewDetails]: "Store page",
+	[Key.gamesPost]: "Read related post",
 	[Key.gamesFeatured]: "Featured",
 	[Key.gamesHours]: "hrs",
 	[Key.gamesMinutes]: "min",

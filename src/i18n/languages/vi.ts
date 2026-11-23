@@ -146,6 +146,7 @@ export const vi: Translation = {
 	[Key.gamesStatusWishlist]: "Danh sách mong muốn",
 	[Key.gamesStatusQuit]: "Đã bỏ",
 	[Key.gamesViewDetails]: "Trang cửa hàng",
+	[Key.gamesPost]: "Đọc bài viết liên quan",
 	[Key.gamesFeatured]: "Nổi bật",
 	[Key.gamesHours]: "giờ",
 	[Key.gamesMinutes]: "phút",

@@ -25,6 +25,8 @@ export interface GameItem {
 	tags?: string[];
 	description: string;
 	link?: string;
+	/** 为此游戏写的文章：文章 slug 或站内路径；留空则卡片不显示入口。 */
+	post?: string;
 	featured?: boolean;
 	/** 手填资历数据（快照缺失或未启用同步时的兜底；由游戏页构建期读取）。 */
 	credential?: {

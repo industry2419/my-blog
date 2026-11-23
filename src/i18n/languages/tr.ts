@@ -144,6 +144,7 @@ export const tr: Translation = {
 	[Key.gamesStatusWishlist]: "İstek listesi",
 	[Key.gamesStatusQuit]: "Bırakıldı",
 	[Key.gamesViewDetails]: "Mağaza sayfası",
+	[Key.gamesPost]: "İlgili yazıyı oku",
 	[Key.gamesFeatured]: "Öne çıkan",
 	[Key.gamesHours]: "sa",
 	[Key.gamesMinutes]: "dk",
