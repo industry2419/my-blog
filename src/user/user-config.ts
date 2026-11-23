@@ -258,7 +258,7 @@ const article: DeepPartial<ArticleConfig> = {
 
 // config/comment.yaml
 const comment: DeepPartial<CommentConfig> = {
-	enable: true,
+	enable: false,
 	provider: "giscus",
 	lazy: true,
 	twikoo: {
@@ -864,6 +864,15 @@ const navBar: NavBarConfigOverride = {
 				{
 					preset: "Albums",
 				},
+				{
+					preset: "Skills",
+				},
+				{
+					preset: "Projects",
+				},
+				{
+					preset: "Devices",
+				},
 			],
 		},
 		{
@@ -874,34 +883,13 @@ const navBar: NavBarConfigOverride = {
 					preset: "About",
 				},
 				{
-					preset: "Skills",
-				},
-				{
-					preset: "Projects",
-				},
-				{
-					preset: "Devices",
-				},
-				{
 					preset: "Timeline",
 				},
-			],
-		},
-		{
-			name: "更多",
-			icon: "material-symbols:more-horiz",
-			children: [
 				{
 					preset: "Categories",
 				},
 				{
 					preset: "Tags",
-				},
-				{
-					name: "GitHub",
-					url: "https://github.com/industry2419",
-					icon: "fa7-brands:github",
-					external: true,
 				},
 			],
 		},
