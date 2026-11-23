@@ -222,9 +222,7 @@ export function setMotionPreference(reduced: boolean): void {
 export type ClickEffectPreference = "full" | "subtle";
 
 export function getClickEffectPreference(): ClickEffectPreference {
-	return localStorage.getItem(CLICK_EFFECT_KEY) === "subtle"
-		? "subtle"
-		: "full";
+	return localStorage.getItem(CLICK_EFFECT_KEY) === "full" ? "full" : "subtle";
 }
 
 export function setClickEffectPreference(

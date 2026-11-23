@@ -4,9 +4,13 @@
  * 契约：
  * - 只在浏览器挂载时创建一张 fixed 全屏 canvas（pointer-events: none），
  *   DPR 上限 2；不插入任何可交互 DOM，不改变布局。
- * - 事件委托挂在 document 的 pointerdown 上，鼠标左键/触控笔触发；
+ * - 事件委托挂在 document 的 pointerdown 上，鼠标左键/右键/触控笔触发；
  *   触屏点击不触发（避免影响滚动与点按），`[data-no-fx]` 区域跳过。
- * - rAF 只在有活动粒子时运行，空闲后自动停止，零常驻帧开销。
+ * - 触控笔按住超过 `HOLD_DELAY`、或直接按右键，进入「持续放电」：光标处常亮
+ *   电荷球并循环炸出电弧，强度高于单击；松手时再放一次更强力的收束爆裂。
+ *   鼠标左键只做单次爆裂，不进入持续放电。
+ *   按住期间的 pointermove/pointerup 监听按需挂载，松手即摘，空闲零开销。
+ * - rAF 只在有活动粒子或持续放电时运行，结束即自动停止，零常驻帧开销。
  * - 有效模式取访客偏好与 `prefersReducedMotion()` 的交集：减弱模式下
  *   只保留一圈快速扩散的光环，不画闪电、火星与全屏闪。
  * - 面板/壳层不会被 Swup 替换，组件只需初始化一次，由调用方在销毁时释放。
@@ -51,8 +55,23 @@ type Spark = {
 };
 type Flash = { x: number; y: number; age: number; life: number; r1: number };
 
+/** 一次按住期间的状态；`charged` 为真时进入持续放电。 */
+type Hold = {
+	x: number;
+	y: number;
+	pointerId: number;
+	/** 从按下到进入持续放电的等待时间（右键为 0，左键为 HOLD_DELAY）。 */
+	delay: number;
+	clock: number;
+	charged: boolean;
+	nextPulse: number;
+};
+
 const MAX_BOLTS = 220;
 const RING_MIN_RADIUS = 6;
+const HOLD_DELAY = 320;
+const SUSTAIN_PULSE = 70;
+const SUSTAIN_MAX = 5000;
 
 function parseHex(hex: string): Rgb {
 	const raw = hex.replace("#", "");
@@ -150,6 +169,7 @@ export function createClickLightning(
 	const sparks: Spark[] = [];
 	const flashes: Flash[] = [];
 	let screenFlash = 0;
+	let hold: Hold | null = null;
 	let raf = 0;
 	let prev = 0;
 
@@ -300,6 +320,134 @@ export function createClickLightning(
 		ensureLoop();
 	}
 
+	/** 持续放电的每一波：比单击更长、更粗，并带一条随呼吸旋转的长弧。 */
+	function emitSustainPulse() {
+		if (!hold) return;
+		const { x, y } = hold;
+		const scale = options.scale;
+		const life = options.duration;
+		const base = Math.random() * Math.PI * 2;
+		for (let i = 0; i < 3; i++) {
+			const angle = base + (i * Math.PI * 2) / 3 + (Math.random() - 0.5) * 0.9;
+			addBolt(
+				x,
+				y,
+				angle,
+				(70 + Math.random() * 60) * scale * 1.45,
+				2.1,
+				life * (0.8 + Math.random() * 0.3),
+				3,
+			);
+		}
+		addBolt(
+			x,
+			y,
+			hold.clock * 0.004 + (Math.random() - 0.5) * 0.5,
+			(150 + Math.random() * 90) * scale * 1.4,
+			2.6,
+			life * 1.1,
+			4,
+		);
+		if (Math.random() < 0.45)
+			emitRing(x, y, 320, (60 + Math.random() * 40) * scale * 1.2);
+		if (options.sparks && Math.random() < 0.35) emitSparks(x, y);
+	}
+
+	/** 按住期间光标处的常亮电荷球，强度随呼吸脉动。 */
+	function drawChargeOrb(x: number, y: number, clock: number) {
+		const pulse = 0.72 + 0.28 * Math.sin(clock / 110);
+		const radius = 34 * options.scale * pulse;
+		const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
+		gradient.addColorStop(0, rgba(coreColor, 0.5));
+		gradient.addColorStop(0.35, rgba(boltColor, 0.22 + 0.14 * options.glow));
+		gradient.addColorStop(1, rgba(boltColor, 0));
+		ctx.fillStyle = gradient;
+		ctx.beginPath();
+		ctx.arc(x, y, radius, 0, Math.PI * 2);
+		ctx.fill();
+	}
+
+	/** 进入持续放电的瞬间：一圈扩散 + 中心亮斑，作为「蓄满」的提示。 */
+	function chargeUp(x: number, y: number) {
+		emitRing(x, y, 260, 90 * options.scale);
+		flashes.push({ x, y, age: 0, life: 200, r1: 110 * options.scale });
+		if (options.screenFlash) screenFlash = Math.max(screenFlash, 0.8);
+	}
+
+	/** 松手时的收束爆裂：比单击更密、更远、更亮。 */
+	function discharge(x: number, y: number) {
+		const scale = options.scale;
+		const life = options.duration;
+		const count = Math.min(Math.max(Math.round(options.bolts * 2), 6), 20);
+		const slot = (Math.PI * 2) / count;
+		for (let i = 0; i < count; i++) {
+			const angle = slot * i + (Math.random() - 0.5) * slot * 0.5;
+			const len = (90 + Math.random() * 110) * scale * 1.8;
+			addBolt(x, y, angle, len, 2.8, life * (0.7 + Math.random() * 0.5), 4);
+			if (Math.random() < 0.7) {
+				const at = 0.5 + Math.random() * 0.3;
+				addBolt(
+					x + Math.cos(angle) * len * at,
+					y + Math.sin(angle) * len * at,
+					angle + (Math.random() < 0.5 ? -1 : 1) * (0.4 + Math.random() * 0.6),
+					len * (0.3 + Math.random() * 0.3),
+					1.6,
+					life * (0.4 + Math.random() * 0.3),
+					2,
+				);
+			}
+		}
+		emitRing(x, y, life * 1.6, 140 * scale);
+		flashes.push({ x, y, age: 0, life: 260, r1: 170 * scale });
+		emitSparks(x, y);
+		emitSparks(x, y);
+		if (options.screenFlash) screenFlash = 1;
+		ensureLoop();
+	}
+
+	function startHold(x: number, y: number, pointerId: number, delay: number) {
+		hold = {
+			x,
+			y,
+			pointerId,
+			delay,
+			clock: 0,
+			charged: false,
+			nextPulse: 0,
+		};
+		document.addEventListener("pointermove", onPointerMove, { passive: true });
+		document.addEventListener("pointerup", onPointerEnd);
+		document.addEventListener("pointercancel", onPointerEnd);
+		window.addEventListener("blur", onHoldAbort);
+		ensureLoop();
+	}
+
+	function stopHold(released: boolean) {
+		const current = hold;
+		if (!current) return;
+		hold = null;
+		document.removeEventListener("pointermove", onPointerMove);
+		document.removeEventListener("pointerup", onPointerEnd);
+		document.removeEventListener("pointercancel", onPointerEnd);
+		window.removeEventListener("blur", onHoldAbort);
+		if (released && current.charged) discharge(current.x, current.y);
+	}
+
+	function onPointerMove(event: PointerEvent) {
+		if (!hold || event.pointerId !== hold.pointerId) return;
+		hold.x = event.clientX;
+		hold.y = event.clientY;
+	}
+
+	function onPointerEnd(event: PointerEvent) {
+		if (!hold || event.pointerId !== hold.pointerId) return;
+		stopHold(true);
+	}
+
+	function onHoldAbort() {
+		stopHold(false);
+	}
+
 	function ensureLoop() {
 		if (!raf) {
 			prev = performance.now();
@@ -313,6 +461,25 @@ export function createClickLightning(
 		const k = dt / 16.67;
 
 		ctx.clearRect(0, 0, vw, vh);
+
+		const held = hold;
+		if (held) {
+			held.clock += dt;
+			if (!held.charged && held.clock >= held.delay) {
+				held.charged = true;
+				chargeUp(held.x, held.y);
+				held.nextPulse = SUSTAIN_PULSE;
+			}
+			if (held.charged) {
+				drawChargeOrb(held.x, held.y, held.clock);
+				held.nextPulse -= dt;
+				while (held.nextPulse <= 0) {
+					held.nextPulse += SUSTAIN_PULSE;
+					emitSustainPulse();
+				}
+				if (held.clock >= SUSTAIN_MAX) stopHold(true);
+			}
+		}
 
 		for (let i = bolts.length - 1; i >= 0; i--) {
 			const bolt = bolts[i];
@@ -406,6 +573,7 @@ export function createClickLightning(
 		}
 
 		const busy =
+			hold !== null ||
 			bolts.length > 0 ||
 			rings.length > 0 ||
 			flashes.length > 0 ||
@@ -415,7 +583,7 @@ export function createClickLightning(
 	}
 
 	function onPointerDown(event: PointerEvent) {
-		if (event.button !== 0) return;
+		if (event.button !== 0 && event.button !== 2) return;
 		if (
 			event.pointerType &&
 			event.pointerType !== "mouse" &&
@@ -424,7 +592,22 @@ export function createClickLightning(
 			return;
 		if (event.target instanceof Element && event.target.closest("[data-no-fx]"))
 			return;
+		if (!isFull()) {
+			// 减弱模式只保留一圈光环，不进入持续放电
+			burst(event.clientX, event.clientY);
+			return;
+		}
+		if (hold) return;
+
+		// 右键立刻进入持续放电；触控笔先炸一次，按住够久才蓄力
+		if (event.button === 2) {
+			startHold(event.clientX, event.clientY, event.pointerId, 0);
+			return;
+		}
 		burst(event.clientX, event.clientY);
+		// 鼠标左键只做单次爆裂，长按蓄力仅留给触控笔
+		if (event.pointerType === "pen")
+			startHold(event.clientX, event.clientY, event.pointerId, HOLD_DELAY);
 	}
 
 	resize();
@@ -434,8 +617,10 @@ export function createClickLightning(
 	return {
 		setMode(next: ClickLightningMode) {
 			mode = next;
+			if (next !== "full") stopHold(false);
 		},
 		destroy() {
+			stopHold(false);
 			window.removeEventListener("resize", resize);
 			document.removeEventListener("pointerdown", onPointerDown);
 			if (raf) cancelAnimationFrame(raf);

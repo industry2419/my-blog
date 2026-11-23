@@ -66,8 +66,8 @@ let dark = $state(
 );
 
 let motionReduced = $state(false);
-// 点击特效：开 = 全量放电，关 = 只保留扩散光环（减弱动效，而不是彻底关闭）
-let clickEffectFull = $state(true);
+// 点击特效：开 = 全量放电，关 = 只保留扩散光环（减弱动效）；默认减弱
+let clickEffectFull = $state(false);
 // 九宫格色卡在面板首次打开前不计算（9 次配色解算只在用户真正查看时发生）
 let panelOpened = $state(false);
 

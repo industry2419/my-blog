@@ -16,12 +16,12 @@ export const clickEffectConfig: ClickEffectConfig = withUserConfig(
 	{
 		enable: true,
 		color: "#ffd400",
-		scale: 1,
-		bolts: 8,
-		duration: 220,
-		glow: 1,
+		scale: 0.5,
+		bolts: 5,
+		duration: 200,
+		glow: 0.8,
 		sparks: true,
-		screenFlash: true,
+		screenFlash: false,
 	},
 );
 
