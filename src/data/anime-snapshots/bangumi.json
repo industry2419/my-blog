@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "provider": "bangumi",
-  "fetchedAt": "2026-11-29T00:47:42.283Z",
+  "fetchedAt": "2026-12-01T09:03:08.034Z",
   "accountRef": "industry2419",
   "items": [
     {
@@ -451,8 +451,8 @@
       "genres": [
         "国产",
         "原创",
-        "战斗",
         "治愈",
+        "战斗",
         "泡面番",
         "奇幻"
       ],
@@ -502,10 +502,10 @@
       "genres": [
         "国产",
         "原创",
-        "2026",
         "战斗",
+        "2026",
         "2026年10月",
-        "WEB"
+        "治愈"
       ],
       "progress": {
         "watched": 0,
@@ -625,7 +625,7 @@
     {
       "title": "葬送的芙莉莲 第三季 黄金乡篇",
       "status": "planned",
-      "rating": 7.5,
+      "rating": 7.7,
       "year": "",
       "genres": [
         "漫画改",
