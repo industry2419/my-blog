@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "provider": "enka",
-  "fetchedAt": "2026-12-05T02:24:53.363Z",
+  "fetchedAt": "2026-12-06T01:39:06.987Z",
   "accountRef": "enka",
   "credentials": [
     {
@@ -25,7 +25,7 @@
       "uid": "116319739",
       "level": 70,
       "achievements": {
-        "done": 1364
+        "done": 1365
       }
     },
     {
