@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "provider": "bangumi",
-  "fetchedAt": "2026-12-08T06:31:43.936Z",
+  "fetchedAt": "2026-12-09T04:16:35.666Z",
   "accountRef": "industry2419",
   "items": [
     {
@@ -324,8 +324,8 @@
       "genres": [
         "国产",
         "原创",
-        "治愈",
         "战斗",
+        "治愈",
         "奇幻",
         "2021"
       ],
