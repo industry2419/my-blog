@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "provider": "bangumi",
-  "fetchedAt": "2026-12-10T08:31:29.232Z",
+  "fetchedAt": "2026-12-11T09:50:58.230Z",
   "accountRef": "industry2419",
   "items": [
     {
@@ -324,8 +324,8 @@
       "genres": [
         "国产",
         "原创",
-        "治愈",
         "战斗",
+        "治愈",
         "奇幻",
         "2021"
       ],
@@ -599,7 +599,7 @@
     {
       "title": "命运石之门",
       "status": "planned",
-      "rating": 8.9,
+      "rating": 8.8,
       "year": "2011",
       "genres": [
         "科幻",
