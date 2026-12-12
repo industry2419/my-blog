@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "provider": "bangumi",
-  "fetchedAt": "2026-12-11T09:50:58.230Z",
+  "fetchedAt": "2026-12-12T10:15:41.526Z",
   "accountRef": "industry2419",
   "items": [
     {
@@ -116,8 +116,8 @@
       "genres": [
         "战斗",
         "ufotable",
-        "漫画改",
         "热血",
+        "漫画改",
         "2024年4月",
         "TV"
       ],
@@ -504,8 +504,8 @@
         "原创",
         "战斗",
         "2026年10月",
-        "2026",
-        "治愈"
+        "治愈",
+        "2026"
       ],
       "progress": {
         "watched": 0,
