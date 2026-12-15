@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "provider": "bangumi",
-  "fetchedAt": "2026-12-14T08:43:09.775Z",
+  "fetchedAt": "2026-12-15T14:46:51.559Z",
   "accountRef": "industry2419",
   "items": [
     {
@@ -11,8 +11,8 @@
       "year": "2026",
       "genres": [
         "奇幻",
-        "MADHouse",
         "漫画改",
+        "MADHouse",
         "2026年1月",
         "公路片",
         "TV"
