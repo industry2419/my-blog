@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "provider": "bangumi",
-  "fetchedAt": "2026-12-16T08:58:43.230Z",
+  "fetchedAt": "2026-12-17T01:00:13.214Z",
   "accountRef": "industry2419",
   "items": [
     {
@@ -116,8 +116,8 @@
       "genres": [
         "战斗",
         "ufotable",
-        "热血",
         "漫画改",
+        "热血",
         "2024年4月",
         "TV"
       ],
