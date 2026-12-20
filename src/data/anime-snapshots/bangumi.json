@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "provider": "bangumi",
-  "fetchedAt": "2026-12-19T22:28:21.710Z",
+  "fetchedAt": "2026-12-20T22:41:12.121Z",
   "accountRef": "industry2419",
   "items": [
     {
@@ -599,7 +599,7 @@
     {
       "title": "命运石之门",
       "status": "planned",
-      "rating": 8.8,
+      "rating": 8.9,
       "year": "2011",
       "genres": [
         "科幻",
