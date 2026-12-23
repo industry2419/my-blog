@@ -1,9 +1,33 @@
 {
   "schemaVersion": 1,
   "provider": "bangumi",
-  "fetchedAt": "2026-12-22T23:56:14.781Z",
+  "fetchedAt": "2026-12-23T23:49:44.923Z",
   "accountRef": "industry2419",
   "items": [
+    {
+      "title": "罗小黑战记 学前篇",
+      "status": "completed",
+      "rating": 8,
+      "year": "2026",
+      "genres": [
+        "国产",
+        "原创",
+        "战斗",
+        "2026年10月",
+        "2026",
+        "治愈"
+      ],
+      "progress": {
+        "watched": 0,
+        "total": 6
+      },
+      "cover": "/assets/anime/covers/bangumi_593863.webp",
+      "link": "https://bgm.tv/subject/593863",
+      "identity": {
+        "provider": "bangumi",
+        "subjectId": "593863"
+      }
+    },
     {
       "title": "葬送的芙莉莲 第二季",
       "status": "completed",
@@ -116,8 +140,8 @@
       "genres": [
         "战斗",
         "ufotable",
-        "漫画改",
         "热血",
+        "漫画改",
         "2024年4月",
         "TV"
       ],
@@ -492,30 +516,6 @@
       "identity": {
         "provider": "bangumi",
         "subjectId": "311"
-      }
-    },
-    {
-      "title": "罗小黑战记 学前篇",
-      "status": "watching",
-      "rating": 8,
-      "year": "2026",
-      "genres": [
-        "国产",
-        "原创",
-        "战斗",
-        "2026年10月",
-        "2026",
-        "治愈"
-      ],
-      "progress": {
-        "watched": 0,
-        "total": 6
-      },
-      "cover": "/assets/anime/covers/bangumi_593863.webp",
-      "link": "https://bgm.tv/subject/593863",
-      "identity": {
-        "provider": "bangumi",
-        "subjectId": "593863"
       }
     },
     {
