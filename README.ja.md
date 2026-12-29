@@ -131,6 +131,7 @@ Shirone ではテーマのソースコード、個人サイトのコンテンツ
 | `src/config/navBarConfig.ts` | メインナビゲーション |
 | `src/config/sidebarConfig.ts` | サイドバー構成、ウィジェット、ページフィルター |
 | `src/config/postListConfig.ts` | ページ分割とリスト/グリッド表示 |
+| `src/config/postCoverConfig.ts` | カバー画像のない記事向けのアルバムカバープール |
 | `src/config/articleConfig.ts` | 更新通知、関連記事、記事共有 |
 | `src/config/commentConfig.ts` | 任意のコメントプロバイダー |
 | `src/config/musicConfig.ts` | ローカル、カスタム、Meting、混合方式の任意音楽ソース |

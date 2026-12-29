@@ -36,6 +36,7 @@ import {
 	mergeMarkdownSyntaxSnapshots,
 } from "@utils/markdown-syntaxes.mjs";
 import { initPostIdMap } from "@utils/permalink-utils";
+import { getPostCoverMap, resolvePostCover } from "@utils/post-cover";
 import {
 	buildSeriesContexts,
 	type SeriesPostContext,
@@ -66,6 +67,7 @@ import {
 export async function getStaticPaths() {
 	const blogEntries = await getSortedPosts();
 	initPostIdMap(blogEntries);
+	const coverMap = await getPostCoverMap();
 
 	// 系列上下文：阅读顺序 + index/total + 组内上一篇/下一篇（仅对有系列的文章）。
 	// 功能关闭时不查集合、不构建上下文，文章页不产出任何系列 DOM（零额外负担）。
@@ -94,6 +96,7 @@ export async function getStaticPaths() {
 			entry: CollectionEntry<"posts">;
 			discovery: { related: PostForList[]; random: PostForList[] };
 			series: SeriesPostContext | null;
+			cover: string;
 		};
 	}[] = [];
 
@@ -112,12 +115,14 @@ export async function getStaticPaths() {
 					)
 				: { related: [], random: [] };
 
+		const cover = resolvePostCover(entry, coverMap);
 		paths.push({
 			params: { slug: defaultSlug },
 			props: {
 				entry,
 				discovery,
 				series: seriesContexts.get(entry.id) ?? null,
+				cover,
 			},
 		});
 
@@ -133,6 +138,7 @@ export async function getStaticPaths() {
 						entry,
 						discovery,
 						series: seriesContexts.get(entry.id) ?? null,
+						cover,
 					},
 				});
 			}
@@ -142,7 +148,7 @@ export async function getStaticPaths() {
 	return paths;
 }
 
-const { entry, discovery, series } = Astro.props;
+const { entry, discovery, series, cover } = Astro.props;
 const seriesCardAtTop = seriesConfig.cardPosition !== "bottom";
 const isEncrypted = Boolean(
 	entry.data.password && entry.data.password.trim().length > 0,
@@ -195,8 +201,8 @@ const effectiveDescription =
 	isEncrypted && entry.data.hideHomeContent
 		? i18n(I18nKey.postEncryptedSummary)
 		: entry.data.description || entry.data.title;
-const ogImage = entry.data.image
-	? await resolveAsset(entry.data.image, imageBasePath)
+const ogImage = cover
+	? await resolveAsset(cover, imageBasePath)
 	: undefined;
 
 const canonicalPostUrl = getPostUrl(entry);
@@ -224,7 +230,7 @@ const jsonLd = {
 };
 ---
 
-<MainGridLayout banner={entry.data.image} ogImage={ogImage} title={entry.data.title} description={effectiveDescription} bannerDate={formatDateToYYYYMMDD(entry.data.published)} lang={entry.data.lang} setOGTypeArticle={true} headings={effectiveHeadings} postCategory={entry.data.category || undefined} page="post" hasComments={postCommentEnabled}>
+<MainGridLayout banner={cover} ogImage={ogImage} title={entry.data.title} description={effectiveDescription} bannerDate={formatDateToYYYYMMDD(entry.data.published)} lang={entry.data.lang} setOGTypeArticle={true} headings={effectiveHeadings} postCategory={entry.data.category || undefined} page="post" hasComments={postCommentEnabled}>
     {hasMath && <link slot="head" rel="stylesheet" data-swup-optional="math" href={katexStylesheet} />}
     {hasMath && <link slot="head" rel="stylesheet" data-swup-optional="math" href={overlayScrollbarsStylesheet} />}
     {markdownStylesheetAssets.map(({ pack, css }) => <style is:inline slot="head" data-swup-optional={pack} set:html={css}></style>)}
@@ -296,15 +302,15 @@ const jsonLd = {
 				{seriesCardVisible && seriesCardAtTop && series && (
 					<SeriesCard context={series} class="mb-5 onload-animation" />
 				)}
-				{!entry.data.image && <div class="border-[var(--outline-variant)] border-dashed border-b-[1px] mb-5"></div>}
+				{!cover && <div class="border-[var(--outline-variant)] border-dashed border-b-[1px] mb-5"></div>}
 			</div>
 
             <!-- always show cover as long as it has one -->
 
-			{entry.data.image &&
+			{cover &&
 				<ImageWrapper
 					id="post-cover"
-					src={entry.data.image}
+					src={cover}
 					basePath={imageBasePath}
 					class="mb-8 rounded-xl banner-container onload-animation"
 					loading="eager"
@@ -349,7 +355,7 @@ const jsonLd = {
 					published={formatDateToYYYYMMDD(entry.data.published)}
 					siteTitle={siteConfig.title}
 					postPath={canonicalPostUrl}
-					coverSelector={entry.data.image ? "#post-cover img" : undefined}
+					coverSelector={cover ? "#post-cover img" : undefined}
 					avatarUrl={authorAvatarUrl}
 					class="mb-6 rounded-xl onload-animation"
 				/>

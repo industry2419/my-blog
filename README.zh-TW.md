@@ -131,6 +131,7 @@ Shirone 將主題原始碼、個人網站內容與 npm 發布職責分離；下�
 | `src/config/navBarConfig.ts` | 主導覽 |
 | `src/config/sidebarConfig.ts` | 側欄版面、小工具與頁面篩選 |
 | `src/config/postListConfig.ts` | 分頁與列表/網格呈現 |
+| `src/config/postCoverConfig.ts` | 相簿封面池：為沒寫封面欄位的文章從相簿抽圖 |
 | `src/config/articleConfig.ts` | 更新提示、延伸閱讀與文章分享 |
 | `src/config/commentConfig.ts` | 可選留言服務 |
 | `src/config/musicConfig.ts` | 可選的本機、自訂、Meting 或混合音樂來源 |

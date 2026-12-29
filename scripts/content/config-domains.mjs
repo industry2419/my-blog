@@ -68,6 +68,12 @@ export const CONFIG_DOMAINS = Object.freeze([
 		module: "@/types/postListConfig",
 	},
 	{
+		key: "postCover",
+		file: "post-cover",
+		type: "PostCoverConfig",
+		module: "@/types/postCoverConfig",
+	},
+	{
 		key: "article",
 		file: "article",
 		type: "ArticleConfig",

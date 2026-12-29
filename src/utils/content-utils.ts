@@ -1,9 +1,9 @@
 import { type CollectionEntry, getCollection } from "astro:content";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
-import { resolveBilibiliMomentsOptions } from "@/config/momentsConfig";
 import { getBilibiliMomentItems } from "@utils/bilibili-moments";
 import {
+	comparePublicationDatesDescending,
 	comparePublicationEntries,
 	validatePublicationMetadata,
 } from "@utils/content-date";
@@ -16,6 +16,7 @@ import {
 	type SeriesEntity,
 } from "@utils/series-utils";
 import { getCategoryUrl, getPostUrl, url } from "@utils/url-utils";
+import { resolveBilibiliMomentsOptions } from "@/config/momentsConfig";
 
 /**
  * 加载系列实体目录（Astro 内容层会缓存集合加载，多次调用成本可忽略）。
@@ -109,6 +110,19 @@ export async function getSortedPostsList(): Promise<PostForList[]> {
 	}));
 
 	return sortedPostsList;
+}
+
+/** 归档列表：严格按发布日期倒序，置顶文章不打断时间顺序。 */
+export async function getArchivePostsList(): Promise<PostForList[]> {
+	const sortedFullPosts = [...(await getRawSortedPosts())].sort(
+		comparePublicationDatesDescending,
+	);
+
+	return sortedFullPosts.map((post) => ({
+		slug: post.id,
+		data: post.data,
+		url: getPostUrl(post),
+	}));
 }
 
 export type Tag = {

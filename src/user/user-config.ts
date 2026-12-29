@@ -9,6 +9,7 @@
  * - config/expressive-code.yaml
  * - config/announcement.yaml
  * - config/post-list.yaml
+ * - config/post-cover.yaml
  * - config/article.yaml
  * - config/comment.yaml
  * - config/context-menu.yaml
@@ -51,6 +52,7 @@ import type { MomentsConfig } from "@/types/momentsConfig";
 import type { MusicConfig } from "@/types/musicConfig";
 import type { NavBarConfigOverride } from "@/types/navBarConfig";
 import type { PermalinkConfig } from "@/types/permalinkConfig";
+import type { PostCoverConfig } from "@/types/postCoverConfig";
 import type { PostListConfig } from "@/types/postListConfig";
 import type { ProjectsConfig } from "@/types/projectsConfig";
 import type { SeriesConfig } from "@/types/seriesConfig";
@@ -230,6 +232,14 @@ const postList: DeepPartial<PostListConfig> = {
 		mode: "list",
 		cover: "right",
 		cardWidth: "regular",
+	},
+};
+
+// config/post-cover.yaml
+const postCover: DeepPartial<PostCoverConfig> = {
+	pool: {
+		enable: true,
+		album: "PostCovers",
 	},
 };
 
@@ -432,6 +442,12 @@ const sidebar: DeepPartial<SidebarConfig> = {
 			enable: true,
 			slot: "top",
 			column: "secondary",
+			pages: [
+				"home",
+				"archive",
+				"categories",
+				"tags",
+			],
 		},
 		{
 			type: "toc",
@@ -905,6 +921,7 @@ export const userConfigOverrides: Readonly<Record<string, unknown>> = {
 	expressiveCode,
 	announcement,
 	postList,
+	postCover,
 	article,
 	comment,
 	contextMenu,
@@ -936,6 +953,7 @@ export const userConfigSources: readonly string[] = [
 	"config/expressive-code.yaml",
 	"config/announcement.yaml",
 	"config/post-list.yaml",
+	"config/post-cover.yaml",
 	"config/article.yaml",
 	"config/comment.yaml",
 	"config/context-menu.yaml",

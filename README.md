@@ -146,6 +146,7 @@ Shirone keeps theme source, personal site content, and npm publishing responsibi
 | `src/config/navBarConfig.ts` | Main navigation |
 | `src/config/sidebarConfig.ts` | Sidebar layout, widgets, and page filters |
 | `src/config/postListConfig.ts` | Pagination and list/grid presentation |
+| `src/config/postCoverConfig.ts` | Album cover pool for posts without a frontmatter cover image |
 | `src/config/articleConfig.ts` | Update notice, related posts, and article sharing |
 | `src/config/commentConfig.ts` | Optional comments via Twikoo/Giscus/Waline |
 | `src/config/musicConfig.ts` | Optional local, custom, Meting, or mixed music source |

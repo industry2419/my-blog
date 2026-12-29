@@ -89,6 +89,7 @@ class TableOfContents extends HTMLElement {
 	anchorNavIdx: number | null = null;
 	anchorNavScrollTop = 0;
 	updateScheduled = false;
+	swupBound = false;
 
 	constructor() {
 		super();
@@ -288,9 +289,16 @@ class TableOfContents extends HTMLElement {
 		} else {
 			runInit();
 		}
+
+		this.scheduleSwupBinding();
 	}
 
 	init() {
+		// #toc 是 Swup 的替换容器之一，每次导航都会被换成新文章的目录。
+		// 重新初始化前先解除旧节点上的观察器与监听，避免高亮和锚点跳转
+		// 继续停留在上一篇文章。
+		this.teardown();
+
 		this.tocEl =
 			document.getElementById("toc") ??
 			document.getElementById("toc-inner-wrapper");
@@ -344,17 +352,71 @@ class TableOfContents extends HTMLElement {
 		this.update();
 	}
 
-	disconnectedCallback() {
+	/** 解除当前 #toc 节点上的观察器与监听，供 Swup 导航后重新初始化。 */
+	teardown() {
 		this.sections.forEach((section) => {
 			if (section) this.observer.unobserve(section);
 		});
 		this.observer.disconnect();
 		window.removeEventListener("scroll", this.update);
-		this.tocEl?.removeEventListener("click", this.handleAnchorClick);
 		window.removeEventListener("wheel", this.releaseAnchorNavigation);
 		window.removeEventListener("touchstart", this.releaseAnchorNavigation);
 		window.removeEventListener("pointerdown", this.releaseAnchorNavigation);
 		window.removeEventListener("keydown", this.releaseAnchorNavigation);
+		this.tocEl?.removeEventListener("click", this.handleAnchorClick, true);
+
+		this.tocEl = null;
+		this.headings = [];
+		this.sections = [];
+		this.tocEntries = [];
+		this.active = [];
+		this.headingIdxMap.clear();
+		this.lastActiveIdx = -1;
+		this.anchorNavIdx = null;
+		this.anchorNavTarget = null;
+		this.anchorNavScrollTop = 0;
+	}
+
+	/** Swup 替换 #toc 后，按新文章的目录重新绑定。 */
+	handleContentReplace = () => {
+		this.init();
+	};
+
+	bindSwup = () => {
+		if (this.swupBound) return;
+		const swup = window.swup;
+		if (!swup) return;
+		this.swupBound = true;
+		swup.hooks.on("content:replace", this.handleContentReplace);
+	};
+
+	scheduleSwupBinding() {
+		this.bindSwup();
+		if (this.swupBound) return;
+
+		document.addEventListener("swup:enable", this.bindSwup, { once: true });
+
+		// Swup 客户端可能晚于自定义元素初始化，短暂轮询补绑；
+		// 没有 Swup 的页面不会产生永久定时器。
+		let attempts = 0;
+		const retry = () => {
+			if (this.swupBound) return;
+			this.bindSwup();
+			attempts += 1;
+			if (!this.swupBound && attempts < 40) {
+				window.setTimeout(retry, 50);
+			}
+		};
+		window.setTimeout(retry, 50);
+	}
+
+	disconnectedCallback() {
+		const swup = window.swup;
+		if (this.swupBound && swup) {
+			swup.hooks.off("content:replace", this.handleContentReplace);
+			this.swupBound = false;
+		}
+		this.teardown();
 	}
 }
 

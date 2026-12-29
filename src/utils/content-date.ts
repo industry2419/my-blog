@@ -159,6 +159,17 @@ export function comparePublicationEntries(
 ): number {
 	if (a.data.pinned !== b.data.pinned) return a.data.pinned ? -1 : 1;
 
+	return comparePublicationDatesDescending(a, b);
+}
+
+/**
+ * Sorts strictly by publication date descending, ignoring `pinned`.
+ * Archive views use this so a pinned post does not break chronological order.
+ */
+export function comparePublicationDatesDescending(
+	a: PublicationEntry,
+	b: PublicationEntry,
+): number {
 	const calendarDifference =
 		b.data.published.getTime() - a.data.published.getTime();
 	if (calendarDifference !== 0) return calendarDifference;

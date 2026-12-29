@@ -234,4 +234,26 @@ const hasTocWidget =
 
 	.music-capsule-shell
 		display: block
+
+/* 文章页例外：主栏仍隐藏，但 xl 起保留副栏作为右侧目录。
+   副栏内只有 pages 匹配 post 的 TOC 可见（calendar / stats 由配置过滤），
+   网格因此变成「内容 + 目录」两列，其余页面仍维持单列。
+   data-current-page 由 Swup 替换 #swup-container 时同步，直接加载与站内
+   导航走同一套 CSS，无需重渲染持久壳。 */
+#main-layout:has(#swup-container[data-current-page="post"])
+	#sidebar
+		display: none
+
+	@media (min-width: 1280px)
+		#main-grid
+			grid-template-columns: minmax(0, 1fr) var(--sidebar-width)
+
+		#sidebar-secondary
+			display: block
+			grid-column: 2
+			grid-row: 1
+
+		#main-content-column
+			grid-column: 1
+			grid-row: 1
 </style>

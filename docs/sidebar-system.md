@@ -126,6 +126,8 @@ widget 的专属配置（如分类的折叠阈值 `collapseAfter`）只存在于
 
 > 副栏为空时 `dual` 实际等同 `single`——这是有意设计：副栏没有内容就不占位，不会出现空列。
 
+**非主页收敛**：`data-current-page` 不是 `home` 时，`MainGridLayout` 会收起两侧栏，内容以 72rem 居中。文章页例外：≥ 1280px 时保留副栏，形成「内容 + 目录」两列，主栏仍然隐藏；副栏中的其他 widget（如 `calendar`）需要用 `pages` 排除 `post`，避免和目录争抢右栏。
+
 ## 4. 页框与 TOC 联动
 
 - **页框宽度自动解析**：`--page-width` 由 `resolvePageWidth()`（`src/utils/responsive-utils.ts`）按编排注入——`single` → 85rem，`dual`（三列生效时）→ 96rem。导航栏 / 主面板 / TOC 容器的 `max-w-[var(--page-width)]` 全部自动跟随，无需手改。

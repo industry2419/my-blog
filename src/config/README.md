@@ -123,6 +123,7 @@ export const siteConfig: SiteConfig = withUserConfig("site", {
 | `albumsConfig.ts` | 相册页开关与文案；`preview` 控制构建期衍生图参数：`photoWidth`/`photoQuality`（网格图）与 `coverWidth`/`coverQuality`（封面图），默认 `960/68`、`1200/72`。原图始终保留在 `public/images/albums` 供灯箱无损查看，衍生图只用于网格；`preview.enable: false` 时跳过生成并回退原图。参数参与缓存签名，调整后会重新生成 |
 | `momentsConfig.ts` | 动态页与 B 站动态自动同步：页面开关、`bilibili.enable`/`uid`/`rsshubBaseUrl`/`maxItems`/`keepLastValid`/`downloadImages`/`tags`。同步由 `pnpm moments:sync` 生成 `src/data/bilibili-moments.json` 与 `public/images/moments/bilibili/` 配图，构建期只读快照；手写动态仍在 `content/moments/` |
 | `postListConfig.ts` | 文章列表：分页大小 + 布局（list/grid 模式、封面位置、grid 卡片宽度档位） |
+| `postCoverConfig.ts` | 文章封面池：`pool.enable` 开关与候选相册 `pool.album`（默认关闭）。开启后，没写 frontmatter `image` 的文章按发布时间从早到晚，从相册里依次领取一张没被用过的照片当封面，列表卡片与文章详情页共用；文章自带 `image` 仍优先并占用对应照片，新文章不会改动旧文章封面 |
 | `articleConfig.ts` | 文章详情：最后更新提示、延伸阅读（相关/随机文章抽样）、以及文章尾部分享区块（总开关、海报生成与封面配置） |
 | `commentConfig.ts` | 评论系统：全局开关（默认关闭）、Provider 选择（Twikoo / Giscus / Waline）、视口懒加载与服务凭据配置；Giscus 基于 GitHub Discussions（需公开仓库 + 安装 giscus App + 从 giscus.app 取 repoId/categoryId），主题明暗双值跟随站点切换 |
 | `contextMenuConfig.ts` | 桌面端右键增强：可选开关（当前默认开启）；配置允许页面与操作顺序，关闭时零 DOM、零监听器、零客户端资源 |

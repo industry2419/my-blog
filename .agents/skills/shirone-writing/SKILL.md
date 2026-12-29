@@ -17,7 +17,7 @@ publishedAt: 2026-01-01T09:30:00+08:00 # 可选精确发布时间，用于同日
 updated: 2026-02-01     # 可选日历日期
 updatedAt: 2026-02-01T14:20:00+08:00   # 可选精确更新时间
 description: 摘要文本
-image: 封面图路径
+image: 封面图路径         # 可选；留空时若开启 postCoverConfig.pool，会从指定相册自动领未用过的图
 tags: [astro, 笔记]
 category: 随笔
 series: 系列 slug        # 可选，留空=不属于任何系列

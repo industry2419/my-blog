@@ -6,7 +6,7 @@ import { expect, test } from "@playwright/test";
  * - 滚动时高亮跟随阅读位置（最后滚过视口 35% 线的标题）
  * - 点击目录项锚点定位并同步高亮
  * - TOC 卡片固定在侧边栏（sticky），长目录在卡片内自适应滚动并自动居中流动
- * 注意：TOC 仅在 ≥1536px（2xl）显示，测试需用宽视口。
+ * 注意：文章页在 ≥1280px（xl）显示右侧目录栏，测试需用宽视口。
  */
 test.describe("Site TOC", () => {
 	test.use({ viewport: { width: 1600, height: 900 } });
