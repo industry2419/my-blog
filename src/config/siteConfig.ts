@@ -11,7 +11,7 @@ import { clickEffectConfig } from "./clickEffectConfig.ts";
  * 类型见 src/types/config.ts。
  */
 export const siteConfig: SiteConfig = withUserConfig("site", {
-	site: "https://blog.fqzlr.top/",
+	site: "https://industry2419.com/",
 	base: "/",
 	title: "宫夜的博客",
 	subtitle: "一个 Material 3 风格的二次元博客",
