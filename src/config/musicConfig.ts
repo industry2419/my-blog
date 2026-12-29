@@ -37,7 +37,7 @@ import { withUserConfig } from "../utils/config-overlay.ts";
  *      首屏直接显示第一首曲目；默认 "none"（不预取，交互后才请求）。
  *    - 示例：
  *      provider: "meting",
- *      meting: { server: "netease", type: "playlist", id: "14164869977" }
+ *      meting: { server: "netease", type: "playlist", id: "18591237692" }
  *
  * 4. "mixed"（混合增强模式，推荐）：
  *    - 数据源：本地曲目（src/data/music.ts）+ Meting API 远端歌单自动合并
@@ -45,7 +45,7 @@ import { withUserConfig } from "../utils/config-overlay.ts";
  *            若遇断网或云端接口故障，自动静默降级为本地曲目播放，绝不报红破版。
  *    - 示例：
  *      provider: "mixed",
- *      meting: { server: "netease", type: "playlist", id: "14164869977" }
+ *      meting: { server: "netease", type: "playlist", id: "18591237692" }
  * ─────────────────────────────────────────────────────────────────────────────
  */
 export const musicConfig: MusicConfig = withUserConfig("music", {
@@ -64,7 +64,7 @@ export const musicConfig: MusicConfig = withUserConfig("music", {
 	meting: {
 		server: "netease",
 		type: "playlist",
-		id: "14164869977",
+		id: "18591237692",
 		// 进入视口时预取歌单元数据（仅元信息，不预取音频流）：
 		// "metadata"（取）| "none"（默认，不取；交互后才请求，卡片显示「尚未请求」占位）
 		preload: "none",
