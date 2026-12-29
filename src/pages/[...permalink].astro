@@ -40,7 +40,7 @@ import {
 	hasCustomPermalink,
 	initPostIdMap,
 } from "@utils/permalink-utils";
-import { getPostCoverMap, resolvePostCover } from "@utils/post-cover";
+import { getPostCoverMaps, resolvePostCover } from "@utils/post-cover";
 import {
 	buildSeriesContexts,
 	type SeriesPostContext,
@@ -67,7 +67,7 @@ import {
 export async function getStaticPaths() {
 	const blogEntries = await getSortedPosts();
 	initPostIdMap(blogEntries);
-	const coverMap = await getPostCoverMap();
+	const coverMap = (await getPostCoverMaps()).full;
 
 	const discoveryCandidates = blogEntries.map((entry) => ({
 		slug: entry.id,

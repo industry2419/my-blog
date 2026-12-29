@@ -36,7 +36,7 @@ import {
 	mergeMarkdownSyntaxSnapshots,
 } from "@utils/markdown-syntaxes.mjs";
 import { initPostIdMap } from "@utils/permalink-utils";
-import { getPostCoverMap, resolvePostCover } from "@utils/post-cover";
+import { getPostCoverMaps, resolvePostCover } from "@utils/post-cover";
 import {
 	buildSeriesContexts,
 	type SeriesPostContext,
@@ -67,7 +67,7 @@ import {
 export async function getStaticPaths() {
 	const blogEntries = await getSortedPosts();
 	initPostIdMap(blogEntries);
-	const coverMap = await getPostCoverMap();
+	const coverMap = (await getPostCoverMaps()).full;
 
 	// 系列上下文：阅读顺序 + index/total + 组内上一篇/下一篇（仅对有系列的文章）。
 	// 功能关闭时不查集合、不构建上下文，文章页不产出任何系列 DOM（零额外负担）。

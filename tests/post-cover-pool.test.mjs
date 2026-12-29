@@ -1,6 +1,7 @@
-import assert from "node:assert/strict";
+﻿import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+	applyCoverDisplayPaths,
 	assignPostCovers,
 	normalizeCoverReference,
 } from "../src/utils/post-cover-pool.ts";
@@ -101,5 +102,28 @@ describe("assignPostCovers", () => {
 		assert.equal(after.p1, before.p1);
 		assert.equal(after.p2, before.p2);
 		assert.equal(after.p3, cover("third"));
+	});
+});
+
+describe("applyCoverDisplayPaths", () => {
+	const derivative = (name) => `/assets/albums/PostCovers/${name}.webp`;
+
+	it("有衍生图时改用衍生图，缺失时回退原图", () => {
+		const assigned = { p1: cover("with-derived"), p2: cover("no-derived") };
+		const photos = [
+			{ src: cover("with-derived"), thumbnail: derivative("with-derived") },
+			{ src: cover("no-derived") },
+		];
+		assert.deepEqual(applyCoverDisplayPaths(assigned, photos), {
+			p1: derivative("with-derived"),
+			p2: cover("no-derived"),
+		});
+	});
+
+	it("分配表里出现相册之外的地址时原样保留", () => {
+		assert.deepEqual(
+			applyCoverDisplayPaths({ p1: "/images/covers/manual.webp" }, []),
+			{ p1: "/images/covers/manual.webp" },
+		);
 	});
 });

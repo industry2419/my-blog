@@ -96,3 +96,27 @@ export function assignPostCovers(
 	}
 	return assigned;
 }
+
+/**
+ * 把「文章 id → 相册原图」的分配结果换成展示地址。
+ * 相册有构建期生成的衍生图（WebP，网格尺寸）时优先用它，避免列表卡片
+ * 直接下载原始大图；衍生图缺失时回退原图。
+ * 「是否已被占用」始终按原图判定，因此这里只改地址，不会重复分配同一张照片。
+ */
+export function applyCoverDisplayPaths(
+	assigned: Readonly<Record<string, string>>,
+	photos: readonly { src: string; thumbnail?: string }[],
+): Record<string, string> {
+	const displayPath = new Map<string, string>();
+	for (const photo of photos) {
+		const key = normalizeCoverReference(photo.src);
+		if (!key || displayPath.has(key)) continue;
+		displayPath.set(key, photo.thumbnail ?? photo.src);
+	}
+
+	const result: Record<string, string> = {};
+	for (const [postId, src] of Object.entries(assigned)) {
+		result[postId] = displayPath.get(normalizeCoverReference(src)) ?? src;
+	}
+	return result;
+}
